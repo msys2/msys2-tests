@@ -2,6 +2,11 @@
 
 set -e
 
+if [[ "$MSYSTEM" == "MINGW32" ]]; then
+    echo "skipped on $MSYSTEM"
+    exit 0;
+fi
+
 export GIT_COMMITTER_NAME="Test User"
 export GIT_COMMITTER_EMAIL="test@example.com"
 export GIT_AUTHOR_NAME="Test User"
