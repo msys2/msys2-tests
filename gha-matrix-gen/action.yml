@@ -36,7 +36,6 @@ runs:
               f"{ entry['prefix'] }-python-setuptools",
               f"{ entry['prefix'] }-autotools",
               f"{ entry['prefix'] }-gettext",
-              f"{ entry['prefix'] }-git",
               f"{ entry['prefix'] }-omp",
               "make",
               'zsh',
@@ -48,6 +47,7 @@ runs:
 
             if 'i686' not in entry['prefix']:
               entry['packages'].append(f"{ entry['prefix'] }-cython")
+              entry['packages'].append(f"{ entry['prefix'] }-git")
               entry['packages'].append(f"{ entry['prefix'] }-ruby")
               entry['packages'].append(f"{ entry['prefix'] }-asciidoctor")
               entry['packages'].append(f"{ entry['prefix'] }-make")
