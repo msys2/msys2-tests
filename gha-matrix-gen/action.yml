@@ -14,7 +14,7 @@ runs:
         import json
         import os
         matrix = [
-          { 'msystem': 'MINGW64', 'prefix':  'mingw-w64-x86_64', 'cc': 'gcc', 'cxx': 'g++', 'fc': 'gfortran' },
+          { 'msystem': 'MINGW64', 'prefix':  'mingw-w64-x86_64', 'cc': 'gcc', 'cxx': 'g++', 'fc': '' },
           { 'msystem': 'MINGW32', 'prefix':  'mingw-w64-i686', 'cc': 'gcc', 'cxx': 'g++', 'fc': '' },
           { 'msystem': 'UCRT64',  'prefix':  'mingw-w64-ucrt-x86_64', 'cc': 'gcc', 'cxx': 'g++', 'fc': 'gfortran' },
           { 'msystem': 'UCRT64',  'prefix':  'mingw-w64-ucrt-x86_64', 'cc': 'clang', 'cxx': 'clang++', 'fc': '' },
@@ -72,9 +72,9 @@ runs:
               entry['packages'].append(f"{ entry['prefix'] }-{ entry['fc'] }")
             if 'i686' not in entry['prefix']:
               entry['packages'].append(f"{ entry['prefix'] }-perl")
-              if entry['cc'] == 'gcc':
+              if entry['msystem'] == 'UCRT64' and entry['cc'] == 'gcc':
                 entry['packages'].append(f"{ entry['prefix'] }-gcc-ada")
-              else:
+              elif entry['cc'] != 'gcc':
                 entry['packages'].append(f"{ entry['prefix'] }-llvm-openmp")
             if 'i686' not in entry['prefix'] and 'MINGW64' not in entry['msystem']:
               entry['packages'].append(f"{ entry['prefix'] }-nodejs")
