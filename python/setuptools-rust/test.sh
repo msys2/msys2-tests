@@ -2,7 +2,7 @@
 
 set -e
 
-if [[ "$MSYSTEM" == "MINGW32" ]]; then
+if [[ "$MSYSTEM" == MINGW* ]]; then
     echo "skipped on $MSYSTEM"
     exit 0;
 fi

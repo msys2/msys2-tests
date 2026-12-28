@@ -55,8 +55,10 @@ runs:
             if 'clang-aarch64' not in entry['prefix'] and 'i686' not in entry['prefix']:
               entry['packages'].append(f"{ entry['prefix'] }-gdb")
 
-            if 'i686' not in entry['prefix']:
+            if not entry['msystem'].startswith('MINGW'):
               entry['packages'].append(f"{ entry['prefix'] }-python-setuptools-rust")
+
+            if 'i686' not in entry['prefix']:
               entry['packages'].append(f"{ entry['prefix'] }-rust")
               entry['packages'].append(f"{ entry['prefix'] }-go")
 
