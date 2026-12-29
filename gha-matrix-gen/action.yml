@@ -57,10 +57,10 @@ runs:
 
             if not entry['msystem'].startswith('MINGW'):
               entry['packages'].append(f"{ entry['prefix'] }-python-setuptools-rust")
+              entry['packages'].append(f"{ entry['prefix'] }-go")
 
             if 'i686' not in entry['prefix']:
               entry['packages'].append(f"{ entry['prefix'] }-rust")
-              entry['packages'].append(f"{ entry['prefix'] }-go")
 
             if entry['cc'] != "gcc":
               entry['packages'].extend([
