@@ -15,7 +15,6 @@ runs:
         import os
         matrix = [
           { 'msystem': 'MINGW64', 'prefix':  'mingw-w64-x86_64', 'cc': 'gcc', 'cxx': 'g++', 'fc': '' },
-          { 'msystem': 'MINGW32', 'prefix':  'mingw-w64-i686', 'cc': 'gcc', 'cxx': 'g++', 'fc': '' },
           { 'msystem': 'UCRT64',  'prefix':  'mingw-w64-ucrt-x86_64', 'cc': 'gcc', 'cxx': 'g++', 'fc': 'gfortran' },
           { 'msystem': 'UCRT64',  'prefix':  'mingw-w64-ucrt-x86_64', 'cc': 'clang', 'cxx': 'clang++', 'fc': '' },
           { 'msystem': 'CLANG64', 'prefix':  'mingw-w64-clang-x86_64', 'cc': 'clang', 'cxx': 'clang++', 'fc': 'flang' },
@@ -45,22 +44,24 @@ runs:
               'grep',
             ]
 
-            if 'i686' not in entry['prefix']:
+            if entry['msystem'] != 'MINGW64':
               entry['packages'].append(f"{ entry['prefix'] }-cython")
-              entry['packages'].append(f"{ entry['prefix'] }-git")
-              entry['packages'].append(f"{ entry['prefix'] }-ruby")
-              entry['packages'].append(f"{ entry['prefix'] }-asciidoctor")
-              entry['packages'].append(f"{ entry['prefix'] }-make")
 
-            if 'clang-aarch64' not in entry['prefix'] and 'i686' not in entry['prefix']:
+            entry['packages'].extend([
+              f"{ entry['prefix'] }-git",
+              f"{ entry['prefix'] }-ruby",
+              f"{ entry['prefix'] }-asciidoctor",
+              f"{ entry['prefix'] }-make",
+            ])
+
+            if entry['msystem'] != 'CLANGARM64':
               entry['packages'].append(f"{ entry['prefix'] }-gdb")
 
-            if not entry['msystem'].startswith('MINGW'):
+            if entry['msystem'] != 'MINGW64':
               entry['packages'].append(f"{ entry['prefix'] }-python-setuptools-rust")
               entry['packages'].append(f"{ entry['prefix'] }-go")
 
-            if 'i686' not in entry['prefix']:
-              entry['packages'].append(f"{ entry['prefix'] }-rust")
+            entry['packages'].append(f"{ entry['prefix'] }-rust")
 
             if entry['cc'] != "gcc":
               entry['packages'].extend([
@@ -72,13 +73,12 @@ runs:
               entry['packages'].append(f"{ entry['prefix'] }-gcc-fortran")
             elif entry['fc'] != '':
               entry['packages'].append(f"{ entry['prefix'] }-{ entry['fc'] }")
-            if 'i686' not in entry['prefix']:
-              entry['packages'].append(f"{ entry['prefix'] }-perl")
-              if entry['msystem'] == 'UCRT64' and entry['cc'] == 'gcc':
-                entry['packages'].append(f"{ entry['prefix'] }-gcc-ada")
-              elif entry['cc'] != 'gcc':
-                entry['packages'].append(f"{ entry['prefix'] }-llvm-openmp")
-            if 'i686' not in entry['prefix'] and 'MINGW64' not in entry['msystem']:
+            entry['packages'].append(f"{ entry['prefix'] }-perl")
+            if entry['msystem'] == 'UCRT64' and entry['cc'] == 'gcc':
+              entry['packages'].append(f"{ entry['prefix'] }-gcc-ada")
+            elif entry['cc'] != 'gcc':
+              entry['packages'].append(f"{ entry['prefix'] }-llvm-openmp")
+            if entry['msystem'] != 'MINGW64':
               entry['packages'].append(f"{ entry['prefix'] }-nodejs")
           else:
             entry['packages'] = [
