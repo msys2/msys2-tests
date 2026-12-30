@@ -52,10 +52,8 @@ runs:
               f"{ entry['prefix'] }-ruby",
               f"{ entry['prefix'] }-asciidoctor",
               f"{ entry['prefix'] }-make",
+              f"{ entry['prefix'] }-gdb",
             ])
-
-            if entry['msystem'] != 'CLANGARM64':
-              entry['packages'].append(f"{ entry['prefix'] }-gdb")
 
             if entry['msystem'] != 'MINGW64':
               entry['packages'].append(f"{ entry['prefix'] }-python-setuptools-rust")
